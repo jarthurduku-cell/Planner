@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Week</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f4fb;--card:#fff;--ink:#1a1a2e;--mut:#62647f;--line:#e0e2f0;--acc:#5b5bf0;--p0:#fff0d2;--p1:#dcefff;--p2:#f3dcf6;--p3:#d3d5f3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f1f;--card:#191a31;--ink:#ecebff;--mut:#a0a2c6;--line:#2a2c4a;--acc:#8b8bff;--p0:#2a2433;--p1:#1b2840;--p2:#2f2140;--p3:#15173a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0f1f;--card:#191a31;--ink:#ecebff;--mut:#a0a2c6;--line:#2a2c4a;--acc:#8b8bff;--p0:#2a2433;--p1:#1b2840;--p2:#2f2140;--p3:#15173a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3,.disp{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:clamp(26px,5vw,38px);font-weight:800}
+.top p{margin:2px 0 0;color:var(--mut)}
+nav{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:999px;border:1px solid var(--line)}
+nav button,.btn{font:600 14px Figtree,sans-serif;border:0;border-radius:999px;padding:9px 16px;background:transparent;color:var(--mut);cursor:pointer}
+nav button.on{background:var(--acc);color:#fff}
+.btn{background:var(--acc);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{margin:20px 0;border-radius:28px;padding:26px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;min-height:170px}
+.hero small{font-size:14px;font-weight:600;opacity:.85}
+.hero h2{font-size:clamp(28px,6vw,46px);font-weight:800;margin:4px 0}
+.hero p{margin:0;opacity:.9}
+.hero .btn{background:rgba(255,255,255,.92);color:#1a1a2e}
+.scroll{overflow-x:auto;padding-bottom:8px}
+.wbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}.wt{flex:1}.wt h2{font-size:24px;font-weight:800}
+.grid{display:grid;grid-template-columns:92px repeat(7,minmax(112px,1fr));gap:8px;min-width:880px}
+.dh{text-align:center;padding:8px 0;border-radius:14px;display:flex;flex-direction:column}
+.dh b{font:700 15px 'Bricolage Grotesque',sans-serif}.dh span{color:var(--mut);font-size:13px}
+.dh.today{background:var(--acc);color:#fff}.dh.today span{color:#fff;opacity:.85}
+.pl{border-radius:16px;padding:10px;display:flex;flex-direction:column;justify-content:center}
+.pl span{font-size:22px}.pl b{font:700 14px 'Bricolage Grotesque',sans-serif}.pl small{color:var(--mut)}
+.cell{border-radius:16px;padding:6px;min-height:92px;display:flex}
+.cell.off{align-items:center;justify-content:center;color:var(--mut);font-size:13px;opacity:.7}
+.slot{position:relative;flex:1;text-align:left;border:0;border-left:5px solid var(--c);border-radius:12px;padding:9px 10px;background:color-mix(in srgb,var(--c) 17%,var(--card));color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit}
+.slot b{font:700 13.5px/1.2 'Bricolage Grotesque',sans-serif}.slot small{color:var(--mut);font-size:12.5px}
+.slot i{position:absolute;right:8px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--c);color:#fff;font:700 12px/20px sans-serif;text-align:center}
+.slot.done{background:color-mix(in srgb,var(--c) 30%,var(--card))}
+.slot.empty{border:2px dashed var(--line);background:transparent;color:var(--mut);align-items:center;justify-content:center;font-size:22px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;color:var(--mut);font-size:13px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:8px auto}
+.ring div{width:114px;height:114px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font:800 32px 'Bricolage Grotesque',sans-serif}
+.ring small{display:block;font:500 12px Figtree;color:var(--mut)}
+.bar{margin:12px 0}.bar .l{display:flex;justify-content:space-between;font-size:14px}
+.bar .t{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:5px}.bar .t div{height:100%;background:var(--c);border-radius:9px}
+.days{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:10px}
+.days div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mut)}
+.days i{width:100%;max-width:44px;border-radius:10px 10px 4px 4px;background:var(--acc);min-height:4px}
+.stat{display:flex;gap:24px;flex-wrap:wrap}.stat b{font:800 30px 'Bricolage Grotesque',sans-serif;display:block}.stat span{color:var(--mut);font-size:13px}
+.log{border-top:1px solid var(--line);padding:12px 0}.log:first-child{border:0}.log small{color:var(--mut)}.log p{margin:4px 0 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.row input{width:auto}
+.ov{position:fixed;inset:0;background:rgba(10,10,30,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.ov.on{display:flex}
+.modal{background:var(--card);border-radius:24px;padding:24px;width:100%;max-width:460px;max-height:92vh;overflow:auto}
+.modal label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;gap:8px;width:min(420px,92vw)}
+.tt{background:var(--ink);color:var(--bg);border-radius:18px;padding:14px 16px;display:flex;gap:12px;justify-content:space-between;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.tt button{border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer}
+.sec{display:none}.sec.on{display:block}
+.muted{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:no-preference){.slot,.btn{transition:transform .15s}.slot:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top">
+  <div><h1 id="greet">My week</h1><p id="sub"></p></div>
+  <nav id="tabs"><button class="on" data-t="week">Week</button><button data-t="ins">Insights</button><button data-t="rem">Reminders</button><button id="theme" aria-label="Switch light or dark">🌓</button></nav>
+ </div>
+ <div id="hero" class="hero"></div>
+
+ <section id="week" class="sec on">
+  <div class="wbar"><button class="btn ghost" id="prev" aria-label="Previous week">‹</button><div class="wt"><h2 id="wm"></h2><span id="wr" class="muted"></span></div><button class="btn ghost" id="next" aria-label="Next week">›</button><button class="btn" id="tod">Back to today</button></div>
+  <div class="scroll"><div id="grid" class="grid"></div></div>
+  <div class="legend" id="legend"></div>
+  <p class="muted">Tap any block to change it, mark it done and write what you did. Changes repeat every week. Sunday is your rest day.</p>
+ </section>
+
+ <section id="ins" class="sec"></section>
+
+ <section id="rem" class="sec">
+  <div class="card">
+   <h3>Reminder times</h3>
+   <p class="muted">You get a reminder when each period starts, for the activity planned in it. Reminders only fire while this page is open.</p>
+   <div id="times"></div>
+   <div class="acts"><button class="btn" id="perm">Allow notifications</button><button class="btn ghost" id="test">Send a test reminder</button></div>
+   <p class="muted" id="permstate"></p>
+  </div>
+ </section>
+</main>
+
+<div class="ov" id="ov"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+ <h3 id="mt"></h3><p class="muted" id="ms"></p>
+ <label for="msel">Activity</label><select id="msel"></select>
+ <div class="two"><div><label for="mplan">Planned (minutes)</label><input id="mplan" type="number" min="0" step="15"></div>
+ <div><label for="mspent">Spent (minutes)</label><input id="mspent" type="number" min="0" step="15"></div></div>
+ <label for="mnote">What did you do?</label><textarea id="mnote" rows="4" placeholder="Write a short summary of this session"></textarea>
+ <div class="acts"><button class="btn" id="msave">Save</button><button class="btn ghost" id="masplan">Done as planned</button><button class="btn ghost" id="mclose">Cancel</button></div>
+</div></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const P=[['Morning','🌅'],['Afternoon','☀️'],['Evening','🌆'],['Night','🌙']];
+const A={prog:['Programming Advanced','#5b5bf0',180],res:['Research Skills','#0e9fbc',120],sales:['Sales chat','#f0476b',60],legal:['Legal Frameworks','#8b5cf6',60],bi:['BI Advanced (Power BI)','#e8a200',90],daas:['Data as a Service','#13a77a',60],kdp:['KDP coloring book','#e2559c',60],rbx:['Roblox YouTube Shorts','#3ca44a',60],class:['Class','#7b8794',0]};
+const HG=[['#ffc46b','#ff8fa3','#3a1d00'],['#6cc8ff','#8d9bff','#06233d'],['#a35cff','#ff6fa8','#ffffff'],['#1b1f5c','#4b3a9a','#ffffff']];
+const r=(...x)=>x.map(a=>a?{a,m:A[a][2]}:null);
+const defPlan=()=>[r('class','class','prog','legal'),r('class','class','prog','res'),r('prog','bi','sales','kdp'),r('class','class','prog','daas'),r('class','class','prog','res'),r('prog','rbx','bi','sales'),r(0,0,0,0)];
+const fmt=m=>m>=60?Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':''):m+'m';
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let off=0,today0=key(new Date());
+const monday=(o=off)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)+o*7);return d};
+const wk=(o=off)=>[...Array(7)].map((_,i)=>{const d=monday(o);d.setDate(d.getDate()+i);return d});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S;
+try{S=JSON.parse(localStorage.getItem('planner_v1'))}catch(e){}
+S=S||{plan:defPlan(),done:{},times:['08:00','13:00','18:00','21:00'],last:''};
+const save=()=>{try{localStorage.setItem('planner_v1',JSON.stringify(S))}catch(e){}};
+const ti=()=>(new Date().getDay()+6)%7;
+const nowP=()=>{const n=new Date(),t=n.getHours()*60+n.getMinutes();let c=-1;S.times.forEach((x,i)=>{const[h,m]=x.split(':');if(+h*60+ +m<=t)c=i});return c};
+const doneOf=(d,p,o=off)=>S.done[key(wk(o)[d])+'|'+p];
+
+function render(){
+  const W=wk(),t=ti(),h=new Date().getHours();
+  $('#greet').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', Joseph';
+  $('#sub').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  // hero
+  const c=nowP(),pi=c<0?0:c,hg=HG[pi],hr=$('#hero');
+  hr.style.background='linear-gradient(135deg,'+hg[0]+','+hg[1]+')';hr.style.color=hg[2];
+  if(t===6){hr.innerHTML='<div><small>Sunday</small><h2>Rest day</h2><p>Nothing planned. Enjoy it.</p></div>'}
+  else{
+    const s=S.plan[t][pi],dn=doneOf(t,pi,0);
+    let tot=0,got=0;S.plan[t].forEach((x,i)=>{if(x&&x.a!=='class'){tot+=x.m;const d=doneOf(t,i,0);if(d)got+=d.m}});
+    hr.innerHTML='<div><small>'+(c<0?'Starts at '+S.times[0]:P[pi][1]+' '+P[pi][0]+' now')+'</small><h2>'+(s?A[s.a][0]:'Free time')+'</h2><p>'+(s&&s.m?fmt(s.m)+' planned':'')+(dn?' · done':'')+(tot?' · today '+fmt(got)+' of '+fmt(tot):'')+'</p></div><button class="btn" data-d="'+t+'" data-p="'+pi+'">'+(dn?'Edit summary':'Log this session')+'</button>';
+  }
+  // grid
+  let g='<div></div>'+W.map((d,i)=>'<div class="dh'+(i===t&&off===0?' today':'')+'"><b>'+DAYS[i].slice(0,3)+'</b><span>'+d.getDate()+'</span></div>').join('');
+  P.forEach((p,pi)=>{
+    g+='<div class="pl" style="background:var(--p'+pi+')"><span>'+p[1]+'</span><b>'+p[0]+'</b><small>'+S.times[pi]+'</small></div>';
+    for(let d=0;d<7;d++){
+      if(d===6){g+='<div class="cell off" style="background:var(--p'+pi+')">Rest</div>';continue}
+      const s=S.plan[d][pi],dn=doneOf(d,pi);
+      g+='<div class="cell" style="background:var(--p'+pi+')">'+(s?'<button class="slot'+(dn?' done':'')+'" style="--c:'+A[s.a][1]+'" data-d="'+d+'" data-p="'+pi+'"><b>'+A[s.a][0]+'</b><small>'+(s.m?fmt(s.m):'In class')+'</small>'+(dn?'<i>✓</i>':'')+'</button>':'<button class="slot empty" aria-label="Add activity" data-d="'+d+'" data-p="'+pi+'">+</button>')+'</div>';
+    }
+  });
+  $('#grid').innerHTML=g;
+  const wa=W[0],wb=W[6],f=(d,o)=>d.toLocaleDateString('en-GB',o),rg=f(wa,{day:'numeric',month:'short'})+' – '+f(wb,{day:'numeric',month:'short'});
+  $('#wm').textContent=wa.getMonth()===wb.getMonth()?f(wa,{month:'long',year:'numeric'}):f(wa,{month:'short'})+' – '+f(wb,{month:'short',year:'numeric'});
+  $('#wr').textContent=off===0?'This week · '+rg:rg;
+  $('#tod').style.visibility=off?'visible':'hidden';
+  $('#legend').innerHTML=Object.values(A).map(a=>'<span><i style="--c:'+a[1]+'"></i>'+a[0]+'</span>').join('');
+  insights();
+}
+
+function insights(){
+  const W=wk(),by={},day=[0,0,0,0,0,0];let pl=0,dn=0,pg=0,pgd=0,rs=0;
+  Object.keys(A).forEach(k=>by[k]={p:0,d:0});
+  for(let d=0;d<6;d++){let prog=0,hasProg=false;
+    for(let p=0;p<4;p++){const s=S.plan[d][p];if(!s||s.a==='class')continue;
+      const x=doneOf(d,p);pl+=s.m;by[s.a].p+=s.m;
+      if(s.a==='prog')hasProg=true;
+      if(x){dn+=x.m;by[s.a].d+=x.m;day[d]+=x.m;if(s.a==='prog')prog+=x.m;if(s.a==='res'&&x.m>=60)rs++}}
+    if(hasProg){pg++;if(prog>=180)pgd++}}
+  const pct=pl?Math.min(100,Math.round(dn/pl*100)):0;
+  const dates=new Set(Object.keys(S.done).map(k=>k.split('|')[0]));
+  let streak=0;const cur=new Date();cur.setHours(0,0,0,0);
+  if(!dates.has(key(cur)))cur.setDate(cur.getDate()-1);
+  for(let i=0;i<400;i++){if(cur.getDay()===0){cur.setDate(cur.getDate()-1);continue}if(dates.has(key(cur))){streak++;cur.setDate(cur.getDate()-1)}else break}
+  const mx=Math.max(60,...day);
+  const logs=Object.entries(S.done).filter(e=>e[1].note).sort((a,b)=>b[1].ts-a[1].ts).slice(0,8);
+  $('#ins').innerHTML='<div class="cols"><div class="card"><h3>'+(off?'Selected week':'This week')+'</h3><div class="ring" style="background:conic-gradient(var(--acc) '+pct*3.6+'deg,var(--line) 0)"><div>'+pct+'%<small>of plan done</small></div></div><div class="stat"><div><b>'+fmt(dn)+'</b><span>done</span></div><div><b>'+fmt(pl)+'</b><span>planned</span></div><div><b>'+streak+'</b><span>day streak</span></div></div></div>'
+  +'<div class="card"><h3>Your targets</h3><div class="bar"><div class="l"><span>Programming 3h+ days</span><b>'+pgd+' / '+pg+'</b></div><div class="t" style="--c:#5b5bf0"><div style="width:'+(pg?pgd/pg*100:0)+'%"></div></div></div><div class="bar"><div class="l"><span>Research sessions (2h)</span><b>'+Math.min(rs,2)+' / 2</b></div><div class="t" style="--c:#0e9fbc"><div style="width:'+Math.min(rs,2)*50+'%"></div></div></div><h3 style="margin-top:22px">Hours per day</h3><div class="days">'+day.map((m,i)=>'<div><i style="height:'+Math.max(4,m/mx*100)+'%"></i>'+DAYS[i].slice(0,3)+'</div>').join('')+'</div></div></div>'
+  +'<div class="cols"><div class="card"><h3>Planned vs done</h3>'+Object.keys(by).filter(k=>by[k].p).map(k=>'<div class="bar"><div class="l"><span>'+A[k][0]+'</span><span>'+fmt(by[k].d)+' / '+fmt(by[k].p)+'</span></div><div class="t" style="--c:'+A[k][1]+'"><div style="width:'+Math.min(100,by[k].d/by[k].p*100)+'%"></div></div></div>').join('')+'</div>'
+  +'<div class="card"><h3>Recent summaries</h3>'+(logs.length?logs.map(e=>'<div class="log"><small>'+e[0].split('|')[0]+' · '+P[+e[0].split('|')[1]][0]+' · '+A[e[1].a||'prog'][0]+' · '+fmt(e[1].m)+'</small><p>'+esc(e[1].note)+'</p></div>').join(''):'<p class="muted">Nothing yet. Finish a session and write what you did.</p>')+'</div></div>';
+}
+
+// modal
+let ctx=null;
+function openM(d,p){
+  ctx={d,p};const s=S.plan[d][p],x=doneOf(d,p),dt=wk()[d];
+  $('#mt').textContent=DAYS[d]+' · '+P[p][0];
+  $('#ms').textContent=dt.toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+  $('#msel').innerHTML='<option value="">Free time</option>'+Object.keys(A).map(k=>'<option value="'+k+'"'+(s&&s.a===k?' selected':'')+'>'+A[k][0]+'</option>').join('');
+  $('#mplan').value=s?s.m:0;$('#mspent').value=x?x.m:0;$('#mnote').value=x?x.note:'';
+  $('#ov').classList.add('on');$('#msel').focus();
+}
+const closeM=()=>$('#ov').classList.remove('on');
+$('#msel').onchange=e=>{if(e.target.value)$('#mplan').value=A[e.target.value][2]};
+$('#masplan').onclick=()=>{$('#mspent').value=$('#mplan').value};
+$('#mclose').onclick=closeM;
+$('#ov').onclick=e=>{if(e.target.id==='ov')closeM()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+$('#msave').onclick=()=>{
+  const{d,p}=ctx,a=$('#msel').value,k=key(wk()[d])+'|'+p,sp=Math.max(0,+$('#mspent').value||0),note=$('#mnote').value.trim();
+  S.plan[d][p]=a?{a,m:Math.max(0,+$('#mplan').value||0)}:null;
+  if(a&&(sp>0||note))S.done[k]={m:sp,note,a,ts:Date.now()};else delete S.done[k];
+  save();closeM();render();
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-d][data-p]');if(b){const d=+b.dataset.d,p=+b.dataset.p;if(b.closest('#hero')&&off){off=0;render()}openM(d,p)}});
+
+// tabs, theme
+$('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;
+  document.querySelectorAll('#tabs [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id===t));};
+$('#theme').onclick=()=>{const dark=getComputedStyle(document.documentElement).colorScheme==='dark'||document.documentElement.dataset.theme==='dark';
+  const n=dark?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('planner_theme',n)}catch(e){}};
+try{const t=localStorage.getItem('planner_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+
+// reminders
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.setValueAtTime(.2,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.6);o.start();o.stop(c.currentTime+.6)}catch(e){}}
+function fire(title,body){
+  const t=document.createElement('div');t.className='tt';t.innerHTML='<div><b>'+esc(title)+'</b><br>'+esc(body)+'</div><button aria-label="Dismiss">×</button>';
+  t.querySelector('button').onclick=()=>t.remove();$('#toast').appendChild(t);setTimeout(()=>t.remove(),20000);beep();
+  try{if('Notification' in window&&Notification.permission==='granted')new Notification(title,{body})}catch(e){}
+}
+function tick(){
+  if(key(new Date())!==today0){today0=key(new Date());off=0;render()}
+  const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),t=ti();
+  if(t===6)return;
+  S.times.forEach((x,p)=>{const id=key(n)+'|'+p+'|'+hm;
+    if(x===hm&&S.last!==id){const s=S.plan[t][p];if(s&&s.a!=='class'&&!doneOf(t,p,0)){S.last=id;save();fire(P[p][1]+' '+P[p][0]+': '+A[s.a][0],fmt(s.m)+' planned. Log what you did when you finish.')}}});
+}
+setInterval(tick,15000);
+function remUI(){
+  $('#times').innerHTML=P.map((p,i)=>'<div class="row"><span>'+p[1]+' '+p[0]+'</span><input type="time" data-i="'+i+'" value="'+S.times[i]+'" aria-label="'+p[0]+' reminder time"></div>').join('');
+  let st='Notifications are not available here. In-page reminders still work.';
+  try{if('Notification' in window)st='Notification permission: '+Notification.permission+'.'}catch(e){}
+  $('#permstate').textContent=st;
+}
+$('#times').onchange=e=>{if(e.target.dataset.i){S.times[+e.target.dataset.i]=e.target.value;save();render()}};
+$('#perm').onclick=async()=>{try{await Notification.requestPermission()}catch(e){}remUI()};
+$('#test').onclick=()=>fire('🔔 Test reminder','This is how your reminders will look.');
+const go=n=>{off=n===0?0:off+n;render()};
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);$('#tod').onclick=()=>go(0);
+render();remUI();tick();
+</script>
+</body>
+</html>
